@@ -68,9 +68,16 @@
     </div>
 
     <script>
+      const API_BASE = "http://localhost:8080";
+      const accessToken = localStorage.getItem("accessToken");
+
+      if (!accessToken) {
+        window.location.href = "./login.html";
+      }
+
       async function run() {
         const tbl = document.getElementById("tbl");
-        const res = await fetch("/seats");
+        const res = await fetch(`${API_BASE}/seats`);
         const resarray = await res.json();
         const j = resarray.sort((a, b) => a.id - b.id);
         let tr;
@@ -109,8 +116,20 @@
               const name = prompt("Enter your name");
               if (!name) return;
 
-              const res = await fetch(`/${id}/${name}`, { method: "PUT" });
+              const res = await fetch(`${API_BASE}/${id}/${encodeURIComponent(name)}`, {
+                method: "PUT",
+                headers: {
+                  Authorization: `Bearer ${accessToken}`,
+                },
+              });
               const data = await res.json();
+
+              if (res.status === 401) {
+                localStorage.removeItem("accessToken");
+                localStorage.removeItem("user");
+                window.location.href = "./login.html";
+                return;
+              }
 
               if (data.error) {
                 alert("FAILED! Couldn't book! already booked.");

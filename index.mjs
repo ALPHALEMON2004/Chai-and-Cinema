@@ -11,6 +11,8 @@ import pg from "pg";
 import { dirname } from "path";
 import { fileURLToPath } from "url";
 import cors from "cors";
+import authRoutes from "./src/auth/auth.routes.js";
+import verifyToken from "./src/middlewares/auth.midlleware.js";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
@@ -20,12 +22,12 @@ const port = process.env.PORT || 8080;
 // Pool is nothing but group of connections
 // If you pick one connection out of the pool and release it
 // the pooler will keep that connection open for sometime to other clients to reuse
-const pool = new pg.Pool({
+export const pool = new pg.Pool({
   host: "localhost",
-  port: 5433,
+  port: 5432,
   user: "postgres",
   password: "postgres",
-  database: "sql_class_2_db",
+  database: "ChaiAndCinema",
   max: 20,
   connectionTimeoutMillis: 0,
   idleTimeoutMillis: 0,
@@ -33,9 +35,16 @@ const pool = new pg.Pool({
 
 const app = new express();
 app.use(cors());
+app.use(express.json());
+app.use(express.static(__dirname + "/public"));
+
+
+
+// auth routes
+app.use("/api/auth", authRoutes);
 
 app.get("/", (req, res) => {
-  res.sendFile(__dirname + "/index.html");
+  res.sendFile(__dirname + "/public/index.html");
 });
 //get all seats
 app.get("/seats", async (req, res) => {
@@ -45,7 +54,7 @@ app.get("/seats", async (req, res) => {
 
 //book a seat give the seatId and your name
 
-app.put("/:id/:name", async (req, res) => {
+app.put("/:id/:name",verifyToken, async (req, res) => {
   try {
     const id = req.params.id;
     const name = req.params.name;
@@ -81,6 +90,16 @@ app.put("/:id/:name", async (req, res) => {
     console.log(ex);
     res.send(500);
   }
+});
+
+app.use((err, req, res, next) => {
+  const statusCode = err?.statusCode || 500;
+  const message = err?.message || "internal server error";
+  console.error(err);
+  res.status(statusCode).json({
+    success: false,
+    message,
+  });
 });
 
 app.listen(port, () => console.log("Server starting on port: " + port));

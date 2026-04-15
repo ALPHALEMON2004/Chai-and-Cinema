@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>ChaiCode Cinema | Login</title>
+        <link
+            rel="preconnect"
+            href="https://fonts.googleapis.com"
+        />
+        <link
+            rel="preconnect"
+            href="https://fonts.gstatic.com"
+            crossorigin
+        />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@400;500;700&display=swap"
+            rel="stylesheet"
+        />
+        <style>
+            :root {
+                --paper: #f5e6d3;
+                --ink: #1f2937;
+                --chai: #7a4a2f;
+                --chai-deep: #4b2e20;
+                --saffron: #f59e0b;
+                --mint: #10b981;
+                --shadow: rgba(31, 41, 55, 0.24);
+            }
+
+            * {
+                box-sizing: border-box;
+            }
+
+            body {
+                margin: 0;
+                min-height: 100vh;
+                font-family: "Manrope", sans-serif;
+                color: var(--ink);
+                background:
+                    radial-gradient(circle at 15% 20%, rgba(245, 158, 11, 0.35), transparent 30%),
+                    radial-gradient(circle at 85% 10%, rgba(16, 185, 129, 0.2), transparent 30%),
+                    linear-gradient(140deg, #1d2430 0%, #2a3646 45%, #1d2430 100%);
+                display: grid;
+                place-items: center;
+                padding: 24px;
+            }
+
+            .shell {
+                width: min(960px, 100%);
+                border-radius: 28px;
+                overflow: hidden;
+                box-shadow: 0 28px 80px var(--shadow);
+                display: grid;
+                grid-template-columns: 1.05fr 1fr;
+                background: #fff;
+                animation: riseIn 700ms cubic-bezier(0.22, 1, 0.36, 1);
+            }
+
+            .story {
+                position: relative;
+                isolation: isolate;
+                padding: 44px;
+                color: #fef9f2;
+                background:
+                    linear-gradient(160deg, rgba(20, 27, 39, 0.95), rgba(37, 49, 68, 0.92)),
+                    url("https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1200&q=80") center / cover;
+            }
+
+            .story::before {
+                content: "";
+                position: absolute;
+                inset: 0;
+                background: repeating-linear-gradient(
+                    -25deg,
+                    rgba(255, 255, 255, 0.04) 0,
+                    rgba(255, 255, 255, 0.04) 12px,
+                    transparent 12px,
+                    transparent 24px
+                );
+                z-index: -1;
+            }
+
+            .badge {
+                display: inline-block;
+                border: 1px solid rgba(245, 158, 11, 0.5);
+                border-radius: 999px;
+                color: #fde68a;
+                font-size: 0.8rem;
+                font-weight: 600;
+                letter-spacing: 0.08em;
+                padding: 8px 14px;
+                margin-bottom: 18px;
+                backdrop-filter: blur(5px);
+            }
+
+            .story h1 {
+                margin: 0;
+                font-family: "Bebas Neue", sans-serif;
+                font-size: clamp(2.3rem, 5.5vw, 4rem);
+                letter-spacing: 0.04em;
+                line-height: 0.95;
+            }
+
+            .story p {
+                margin: 16px 0 0;
+                max-width: 36ch;
+                color: rgba(255, 255, 255, 0.86);
+            }
+
+            .panel {
+                background: var(--paper);
+                padding: 42px 36px;
+            }
+
+            .panel h2 {
+                margin: 0;
+                font-size: 1.8rem;
+                color: var(--chai-deep);
+            }
+
+            .sub {
+                margin-top: 8px;
+                color: rgba(75, 46, 32, 0.8);
+            }
+
+            form {
+                margin-top: 26px;
+            }
+
+            .field {
+                display: grid;
+                gap: 8px;
+                margin-bottom: 16px;
+            }
+
+            label {
+                font-size: 0.92rem;
+                font-weight: 700;
+                color: var(--chai-deep);
+            }
+
+            input {
+                width: 100%;
+                border: 2px solid rgba(122, 74, 47, 0.2);
+                background: rgba(255, 255, 255, 0.75);
+                padding: 12px 14px;
+                border-radius: 12px;
+                font-size: 1rem;
+                color: var(--ink);
+                outline: none;
+                transition: border-color 180ms ease, box-shadow 180ms ease;
+            }
+
+            input:focus {
+                border-color: var(--chai);
+                box-shadow: 0 0 0 4px rgba(122, 74, 47, 0.18);
+            }
+
+            .password-wrap {
+                position: relative;
+            }
+
+            .toggle {
+                position: absolute;
+                right: 10px;
+                top: 50%;
+                transform: translateY(-50%);
+                border: 0;
+                background: transparent;
+                color: #334155;
+                font-weight: 700;
+                cursor: pointer;
+            }
+
+            .row {
+                margin-top: 2px;
+                margin-bottom: 20px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 12px;
+                flex-wrap: wrap;
+            }
+
+            .remember {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                color: var(--chai-deep);
+                font-size: 0.9rem;
+            }
+
+            .remember input {
+                width: 16px;
+                height: 16px;
+                margin: 0;
+            }
+
+            .row a,
+            .signup a {
+                color: var(--chai);
+                text-decoration: none;
+                font-weight: 700;
+            }
+
+            .row a:hover,
+            .signup a:hover {
+                text-decoration: underline;
+            }
+
+            .btn {
+                width: 100%;
+                border: 0;
+                background: linear-gradient(125deg, var(--chai), var(--saffron));
+                color: #fff;
+                font-weight: 700;
+                letter-spacing: 0.02em;
+                border-radius: 14px;
+                padding: 13px 16px;
+                cursor: pointer;
+                transition: transform 180ms ease, box-shadow 180ms ease;
+            }
+
+            .btn:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 14px 20px rgba(122, 74, 47, 0.3);
+            }
+
+            .status {
+                min-height: 22px;
+                margin-top: 14px;
+                color: #166534;
+                font-weight: 600;
+                font-size: 0.92rem;
+            }
+
+            .signup {
+                margin-top: 22px;
+                font-size: 0.94rem;
+                color: rgba(75, 46, 32, 0.88);
+            }
+
+            @keyframes riseIn {
+                from {
+                    opacity: 0;
+                    transform: translateY(14px) scale(0.98);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0) scale(1);
+                }
+            }
+
+            @media (max-width: 860px) {
+                .shell {
+                    grid-template-columns: 1fr;
+                }
+
+                .story {
+                    padding: 34px 26px;
+                }
+
+                .panel {
+                    padding: 30px 22px;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <main class="shell">
+            <section class="story">
+                <span class="badge">MEMBERS ACCESS</span>
+                <h1>CHAI + CINEMA NIGHTS</h1>
+                <p>
+                    Sign in to reserve your favorite seat before the crowd arrives. One tap,
+                    one chai, one blockbuster.
+                </p>
+            </section>
+
+            <section class="panel">
+                <h2>Welcome back</h2>
+                <p class="sub">Log in to continue your booking journey.</p>
+
+                <form id="loginForm" novalidate>
+                    <div class="field">
+                        <label for="email">Email</label>
+                        <input
+                            id="email"
+                            type="email"
+                            placeholder="you@example.com"
+                            required
+                            autocomplete="email"
+                        />
+                    </div>
+
+                    <div class="field">
+                        <label for="password">Password</label>
+                        <div class="password-wrap">
+                            <input
+                                id="password"
+                                type="password"
+                                placeholder="Enter your password"
+                                required
+                                minlength="6"
+                                autocomplete="current-password"
+                            />
+                            <button
+                                class="toggle"
+                                type="button"
+                                id="togglePassword"
+                                aria-label="Show password"
+                            >
+                                Show
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <label class="remember">
+                            <input type="checkbox" id="remember" />
+                            Remember me
+                        </label>
+                        <a href="#">Forgot password?</a>
+                    </div>
+
+                    <button class="btn" type="submit">Login to Book Tickets</button>
+                    <p class="status" id="status"></p>
+                </form>
+
+                <p class="signup">
+                    New here?
+                    <a href="./register.html">Create an account</a>
+                </p>
+            </section>
+        </main>
+
+        <script>
+            const form = document.getElementById("loginForm");
+            const statusText = document.getElementById("status");
+            const togglePasswordBtn = document.getElementById("togglePassword");
+            const passwordInput = document.getElementById("password");
+            const API_BASE_URL = "http://localhost:8080";
+
+            togglePasswordBtn.addEventListener("click", () => {
+                const isHidden = passwordInput.type === "password";
+                passwordInput.type = isHidden ? "text" : "password";
+                togglePasswordBtn.textContent = isHidden ? "Hide" : "Show";
+            });
+
+            form.addEventListener("submit", async (event) => {
+                event.preventDefault();
+
+                if (!form.checkValidity()) {
+                    statusText.style.color = "#b91c1c";
+                    statusText.textContent = "Please fill valid email and password.";
+                    return;
+                }
+
+                try {
+                    statusText.style.color = "#334155";
+                    statusText.textContent = "Logging in...";
+
+                    const response = await fetch(`${API_BASE_URL}/api/auth/login`, {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json",
+                        },
+                        body: JSON.stringify({
+                            email: document.getElementById("email").value.trim(),
+                            password: passwordInput.value,
+                        }),
+                    });
+
+                    const contentType = response.headers.get("content-type") || "";
+                    const result = contentType.includes("application/json")
+                        ? await response.json()
+                        : { message: await response.text() };
+
+                    if (!response.ok) {
+                        statusText.style.color = "#b91c1c";
+                        statusText.textContent = result.message || "Login failed.";
+                        return;
+                    }
+
+                    localStorage.setItem("accessToken", result.data.accessToken);
+                    localStorage.setItem("user", JSON.stringify(result.data));
+
+                    statusText.style.color = "#166534";
+                    statusText.textContent = "Login successful. Redirecting to seats...";
+
+                    setTimeout(() => {
+                        window.location.href = "./index.html";
+                    }, 900);
+                } catch (error) {
+                    statusText.style.color = "#b91c1c";
+                    statusText.textContent = "Could not connect to server.";
+                }
+            });
+        </script>
+    </body>
+</html>
